@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Weather — CROPCARE{% endblock %}
+
+{% block content %}
+<section class="card page-card">
+    <div class="card-header">
+        <div class="card-icon icon-weather">🌤️</div>
+        <div>
+            <h2>Weather Check</h2>
+            <p>See current temperature and humidity before you head to the field.</p>
+        </div>
+    </div>
+    <form method="post">
+        <label for="weather_city">City name</label>
+        <input id="weather_city" name="city" type="text" placeholder="e.g. Delhi, Bangalore" required>
+        <button type="submit" class="btn btn-primary" {% if not weather_available %}disabled{% endif %}>Check Weather</button>
+    </form>
+    {% if not weather_available %}
+    <p class="hint">Weather lookup needs to be configured by the administrator.</p>
+    {% endif %}
+    {% if weather_result %}
+    <div class="result">
+        <div class="result-title">{{ weather_result.city }}{% if weather_result.country %}, {{ weather_result.country }}{% endif %}</div>
+        <div class="result-highlight">{{ weather_result.temperature }}°C</div>
+        <p class="result-sub">{{ weather_result.humidity }}% humidity · {{ weather_result.description }}</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Disease Guide — CROPCARE{% endblock %}
+
+{% block content %}
+<section class="card page-card">
+    <div class="card-header">
+        <div class="card-icon icon-info">📋</div>
+        <div>
+            <h2>Disease Guide</h2>
+            <p>Learn what causes common crop diseases and how to prevent or treat them.</p>
+        </div>
+    </div>
+    <form method="post">
+        <label for="disease">Select a condition</label>
+        <select id="disease" name="disease" required>
+            {% for disease in disease_options %}
+            <option value="{{ disease }}">{{ disease.replace('___', ' — ').replace('_', ' ') }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">View Details</button>
+    </form>
+    {% if disease_result %}
+    <div class="result">{{ disease_result|safe }}</div>
+    {% endif %}
+</section>
+{% endblock %}

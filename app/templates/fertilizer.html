@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Soil Nutrition — CROPCARE{% endblock %}
+
+{% block content %}
+<section class="card page-card">
+    <div class="card-header">
+        <div class="card-icon icon-fert">🧪</div>
+        <div>
+            <h2>Soil Nutrition</h2>
+            <p>Compare your soil's NPK levels with what your crop actually needs.</p>
+        </div>
+    </div>
+    <form method="post">
+        <label for="crop">Crop</label>
+        <select id="crop" name="crop" required>
+            {% for crop in crop_options %}
+            <option value="{{ crop }}">{{ crop|title }}</option>
+            {% endfor %}
+        </select>
+        <div class="grid">
+            <div>
+                <label for="nitrogen">Nitrogen (N)</label>
+                <input id="nitrogen" name="nitrogen" type="number" step="1" value="50" required>
+            </div>
+            <div>
+                <label for="phosphorus">Phosphorus (P)</label>
+                <input id="phosphorus" name="phosphorus" type="number" step="1" value="50" required>
+            </div>
+            <div>
+                <label for="potassium">Potassium (K)</label>
+                <input id="potassium" name="potassium" type="number" step="1" value="50" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Analyze My Soil</button>
+    </form>
+    {% if fertilizer_result %}
+    <div class="result">
+        {% for item in fertilizer_result %}
+        <div class="result-block">{{ item|safe }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

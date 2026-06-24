@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Leaf Scanner — CROPCARE{% endblock %}
+
+{% block content %}
+<section class="card page-card">
+    <div class="card-header">
+        <div class="card-icon icon-scan">🔬</div>
+        <div>
+            <h2>Leaf Scanner</h2>
+            <p>Upload a clear photo of an affected leaf to identify the problem early.</p>
+        </div>
+    </div>
+    <form method="post" enctype="multipart/form-data">
+        <div class="upload-zone">
+            <div class="upload-label">📷 Choose a leaf photo (JPG, PNG, or WEBP)</div>
+            <input id="leaf_image" name="leaf_image" type="file" accept="image/png,image/jpeg,image/webp" required>
+        </div>
+        <button type="submit" class="btn btn-primary" {% if not model_available %}disabled{% endif %}>Scan Now</button>
+    </form>
+    {% if image_label %}
+    <div class="result">
+        <div class="result-title">Result</div>
+        <div class="result-highlight">{{ image_label }}</div>
+        <p class="result-sub">Confidence: {{ image_confidence }}%</p>
+        <div class="confidence-bar"><div class="confidence-fill" style="width:{{ image_confidence }}%"></div></div>
+        <div>{{ image_result|safe }}</div>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}CROPCARE — Home{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <h2>Welcome to CROPCARE</h2>
+    <p class="hero-text">
+        Your all-in-one farming assistant. Get crop suggestions based on your soil and climate,
+        check local weather, improve soil nutrition, scan leaves for problems, and ask farming questions anytime.
+    </p>
+</section>
+
+<div class="feature-grid">
+    <a href="{{ url_for('crop_page') }}" class="feature-card">
+        <span class="feature-icon">🌾</span>
+        <h3>Crop Planner</h3>
+        <p>Find which crop suits your land based on temperature, humidity, pH, and rainfall.</p>
+    </a>
+    <a href="{{ url_for('weather_page') }}" class="feature-card">
+        <span class="feature-icon">🌤️</span>
+        <h3>Weather</h3>
+        <p>Check live weather for your city before planning field work or irrigation.</p>
+    </a>
+    <a href="{{ url_for('fertilizer_page') }}" class="feature-card">
+        <span class="feature-icon">🧪</span>
+        <h3>Soil Nutrition</h3>
+        <p>See if your soil needs more or less nitrogen, phosphorus, or potassium.</p>
+    </a>
+    <a href="{{ url_for('detect_page') }}" class="feature-card">
+        <span class="feature-icon">🔬</span>
+        <h3>Leaf Scanner</h3>
+        <p>Upload a photo of a plant leaf to identify possible diseases early.</p>
+    </a>
+    <a href="{{ url_for('diseases_page') }}" class="feature-card">
+        <span class="feature-icon">📋</span>
+        <h3>Disease Guide</h3>
+        <p>Read causes, prevention steps, and care tips for common crop diseases.</p>
+    </a>
+    <a href="{{ url_for('chat_page') }}" class="feature-card">
+        <span class="feature-icon">💬</span>
+        <h3>Ask an Expert</h3>
+        <p>Chat about crops, pests, irrigation, or anything on your mind.</p>
+    </a>
+</div>
+{% endblock %}

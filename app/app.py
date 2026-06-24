@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from flask import Flask, render_template, request, session
 
 import config
@@ -8,7 +10,12 @@ from utils.disease_predict import model_available, predict_disease_from_image
 from utils.fertilizer import get_crop_list, get_fertilizer_advice
 from utils.weather import fetch_weather
 
-app = Flask(__name__)
+APP_DIR = Path(__file__).resolve().parent
+app = Flask(
+    __name__,
+    template_folder=str(APP_DIR / "templates"),
+    static_folder=str(APP_DIR / "static"),
+)
 app.secret_key = config.flask_secret_key
 ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
 

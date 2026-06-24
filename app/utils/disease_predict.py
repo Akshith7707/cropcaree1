@@ -1,8 +1,6 @@
 import io
 from pathlib import Path
 
-from PIL import Image
-
 from utils.disease import disease_dic
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -90,6 +88,7 @@ def _load_model():
 
 def predict_disease_from_image(image_bytes):
     import torch
+    from PIL import Image
 
     model = _load_model()
     image = Image.open(io.BytesIO(image_bytes)).convert("RGB")

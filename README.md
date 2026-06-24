@@ -15,7 +15,7 @@ Crop disease detection and management — mini web app for course projects.
 
 ```bash
 cd app
-pip install -r requirements.txt
+pip install -r ../requirements-local.txt
 python ../scripts/download_model.py   # downloads plant_disease_model.pth (~26 MB)
 python app.py
 ```

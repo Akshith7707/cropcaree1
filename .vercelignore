@@ -1,0 +1,16 @@
+# Unused large datasets (not needed at runtime)
+Data-raw/raw_districtwise_yield_data.csv
+Data-raw/MergeFileCrop.csv
+Data-raw/Fertilizer.csv
+
+# Leaf scan model (PyTorch not on Vercel)
+models/plant_disease_model.pth
+models/XGBoost.pkl
+
+# Dev / cache
+.env
+.git
+__pycache__
+*.pyc
+.venv
+venv

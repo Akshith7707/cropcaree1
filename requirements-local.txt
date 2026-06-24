@@ -1,0 +1,4 @@
+# Local dev only — includes PyTorch for leaf scanner
+-r requirements.txt
+torch>=2.0.0
+torchvision>=0.15.0

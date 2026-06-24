@@ -1,4 +1,8 @@
-# Local dev only — includes PyTorch for leaf scanner
+# Local dev — full stack
 -r requirements.txt
+pandas>=1.5.0
+pillow>=9.0.0
 torch>=2.0.0
 torchvision>=0.15.0
+
+# Retrain crop model: python scripts/retrain_crop_model.py

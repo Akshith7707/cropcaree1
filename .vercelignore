@@ -1,4 +1,4 @@
-# Unused large datasets (not needed at runtime)
+Data-raw/cpdata.csv
 Data-raw/raw_districtwise_yield_data.csv
 Data-raw/MergeFileCrop.csv
 Data-raw/Fertilizer.csv

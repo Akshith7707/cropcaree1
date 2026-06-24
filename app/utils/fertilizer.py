@@ -88,7 +88,7 @@ fertilizer_dic = {
     }
 
 
-import pandas as pd
+import csv
 from pathlib import Path
 
 _DATA_DIR = Path(__file__).resolve().parent.parent.parent / "Data-raw"
@@ -98,30 +98,38 @@ _fertilizer_data = None
 def _load_fertilizer_data():
     global _fertilizer_data
     if _fertilizer_data is None:
-        _fertilizer_data = pd.read_csv(_DATA_DIR / "FertilizerData.csv")
-        _fertilizer_data["Crop"] = _fertilizer_data["Crop"].str.strip().str.lower()
+        path = _DATA_DIR / "FertilizerData.csv"
+        rows = {}
+        with open(path, newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                crop = row["Crop"].strip().lower()
+                rows[crop] = {
+                    "N": float(row["N"]),
+                    "P": float(row["P"]),
+                    "K": float(row["K"]),
+                }
+        _fertilizer_data = rows
     return _fertilizer_data
 
 
 def get_crop_list():
-    return sorted(_load_fertilizer_data()["Crop"].unique().tolist())
+    return sorted(_load_fertilizer_data().keys())
 
 
 def get_fertilizer_advice(crop, nitrogen, phosphorus, potassium):
-    df = _load_fertilizer_data()
+    data = _load_fertilizer_data()
     crop_key = crop.strip().lower()
-    match = df[df["Crop"] == crop_key]
-    if match.empty:
+    ideal = data.get(crop_key)
+    if ideal is None:
         return None, f"Crop '{crop}' not found in fertilizer dataset."
 
-    ideal = match.iloc[0]
     advice = []
-    for nutrient, value, high_key, low_key in [
-        ("Nitrogen", nitrogen, "NHigh", "Nlow"),
-        ("Phosphorus", phosphorus, "PHigh", "Plow"),
-        ("Potassium", potassium, "KHigh", "Klow"),
+    for nutrient, value, col, high_key, low_key in [
+        ("Nitrogen", nitrogen, "N", "NHigh", "Nlow"),
+        ("Phosphorus", phosphorus, "P", "PHigh", "Plow"),
+        ("Potassium", potassium, "K", "KHigh", "Klow"),
     ]:
-        target = float(ideal[nutrient[0]])
+        target = ideal[col]
         if value > target * 1.1:
             advice.append(f"<h4>{nutrient} is high (soil: {value}, ideal: {target})</h4>{fertilizer_dic[high_key]}")
         elif value < target * 0.9:

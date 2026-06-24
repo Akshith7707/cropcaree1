@@ -1,12 +1,9 @@
 import io
 from pathlib import Path
 
-import torch
 from PIL import Image
-from torchvision import transforms
 
 from utils.disease import disease_dic
-from utils.model import ResNet9
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 MODEL_PATH = BASE_DIR / "models" / "plant_disease_model.pth"
@@ -52,26 +49,39 @@ DISEASE_CLASSES = [
     "Tomato___healthy",
 ]
 
-TRANSFORM = transforms.Compose([
-    transforms.Resize(256),
-    transforms.ToTensor(),
-])
-
 _model = None
 
 
+def _torch_ready():
+    try:
+        import torch  # noqa: F401
+        import torchvision  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
 def model_available():
-    return MODEL_PATH.exists()
+    return MODEL_PATH.exists() and _torch_ready()
+
+
+def _get_transform():
+    from torchvision import transforms
+
+    return transforms.Compose([
+        transforms.Resize(256),
+        transforms.ToTensor(),
+    ])
 
 
 def _load_model():
     global _model
     if _model is None:
+        import torch
+        from utils.model import ResNet9
+
         if not MODEL_PATH.exists():
-            raise FileNotFoundError(
-                f"Model weights not found at {MODEL_PATH}. "
-                "Run: python scripts/download_model.py"
-            )
+            raise FileNotFoundError("Disease model file not found.")
         _model = ResNet9(3, len(DISEASE_CLASSES))
         _model.load_state_dict(torch.load(MODEL_PATH, map_location=torch.device("cpu")))
         _model.eval()
@@ -79,9 +89,11 @@ def _load_model():
 
 
 def predict_disease_from_image(image_bytes):
+    import torch
+
     model = _load_model()
     image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
-    tensor = TRANSFORM(image)
+    tensor = _get_transform()(image)
     batch = torch.unsqueeze(tensor, 0)
 
     with torch.no_grad():

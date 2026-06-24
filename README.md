@@ -64,6 +64,17 @@ cp .env.example .env   # Windows: copy .env.example .env
 
 **No OpenAI key needed.** Chatbot uses free **Google Gemini** (`gemini-2.0-flash`). Models run locally for crop/disease ML.
 
+## Deploy on Vercel
+
+1. Import repo [cropcaree1](https://github.com/Akshith7707/cropcaree1) on Vercel
+2. Add environment variables in Vercel dashboard:
+   - `GROQ_API_KEY`
+   - `WEATHER_API_KEY`
+   - `FLASK_SECRET_KEY`
+3. Redeploy
+
+Leaf scanner needs PyTorch (large) — disabled on Vercel by default. Run locally with `app/requirements.txt` for full features including leaf scan.
+
 ## Project structure
 
 - `app/app.py` — Flask web app
